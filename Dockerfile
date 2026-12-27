@@ -1,7 +1,7 @@
 # Une image, deux conteneurs : l'interface (server.js) et le collecteur (src/collecteur). Non root, données dans /data.
 # L'agent des maisons, pour chaque type de machine. Il est servi par le collecteur, jamais lancé ici.
 # Les deux étapes de construction tournent sur la machine qui construit : leurs fichiers servent à toutes les architectures.
-FROM --platform=$BUILDPLATFORM golang:1.26.12-alpine3.25@sha256:4d2cf55d41880773be5cf6ad35fbdd53d3555d44e476a7892594482eac973bbe AS agent
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine3.25@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS agent
 WORKDIR /src/agent
 COPY agent/go.mod agent/go.sum ./
 RUN go mod download && go mod verify
