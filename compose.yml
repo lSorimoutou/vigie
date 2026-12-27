@@ -1,0 +1,38 @@
+# Vigie : une image, deux conteneurs. L'installation est dans README.md.
+x-vigie: &vigie
+  image: ghcr.io/lsorimoutou/vigie:0.13.1
+  build: .
+  restart: unless-stopped
+  init: true
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  volumes: ["donnees:/data"]
+
+services:
+  web:
+    <<: *vigie
+    tmpfs: [/tmp, "/app/.next/cache:uid=1000,gid=1000"]
+    # Cette machine seulement. VIGIE_ECOUTE change l'adresse : celle de la maison ou du VPN, jamais une adresse publique.
+    ports: ["${VIGIE_ECOUTE:-127.0.0.1}:48240:48240"]
+    environment:
+      VIGIE_PASSWORD: ${VIGIE_PASSWORD:-}
+      VIGIE_CLE: ${VIGIE_CLE:?remplis VIGIE_CLE dans .env}
+
+  # Le seul à parler à la maison. S'il était piraté, il ne joindrait pas l'interface par ce réseau.
+  collecteur:
+    <<: *vigie
+    tmpfs: [/tmp]
+    command: ["node", "src/collecteur/index.ts"]
+    environment:
+      VIGIE_CLE: ${VIGIE_CLE:?remplis VIGIE_CLE dans .env}
+      # Pour relier des agents, enlève les deux # et lis « Installer un agent » dans docs/guide.md.
+      # PORTE: "48241"
+    # ports: ["${VIGIE_ECOUTE:-127.0.0.1}:3481:48241"]
+    networks: [maison]
+
+networks:
+  maison:
+
+volumes:
+  donnees:

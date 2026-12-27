@@ -1,0 +1,38 @@
+[Unit]
+Description=Vigie, mise à jour signée de l'agent
+# Sans limite de lancements : l'atteindre bloquerait les mises à jour jusqu'au redémarrage. Après un échec, le programme attend 3 minutes.
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+# Il remplace le programme et ses services : il a donc les droits de root. Sa protection est la signature,
+# vérifiée avant toute écriture avec la clé publique que contient le programme déjà installé.
+ExecStart=/usr/local/bin/vigie-agent maj
+TimeoutStartSec=15min
+RuntimeDirectory=vigie-maj
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+ProtectSystem=strict
+ReadWritePaths=/usr/local/bin /etc/systemd/system /run
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+# Une précaution de plus, pas une prison : qui peut parler à systemd en root reste root. La vraie barrière est la signature.
+CapabilityBoundingSet=CAP_DAC_OVERRIDE
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+UMask=0022
+MemoryMax=256M
+LimitCORE=0

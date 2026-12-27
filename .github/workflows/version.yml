@@ -1,0 +1,43 @@
+# Une étiquette vX.Y.Z publie l'image et la page de la version.
+name: Version
+on:
+  push: { tags: ["v*"] }
+permissions: { contents: read }
+
+jobs:
+  publier:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions: { contents: write, packages: write, id-token: write, attestations: write }
+    env: { VERSION: "${{ github.ref_name }}", DEPOT: "${{ github.repository }}", GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: L'étiquette, package.json et CHANGELOG.md disent la même version
+        run: |
+          test "$VERSION" = "v$(jq -r .version package.json)"
+          awk -v v="## ${VERSION#v} " 'index($0, v) == 1 { ici = 1; next } /^## / { ici = 0 } ici' CHANGELOG.md > notes.md
+          test -s notes.md
+      - name: Essayer avant de publier
+        run: docker build -t vigie:essai . && sh scripts/essai-image.sh vigie:essai
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+        with: { platforms: arm64 }
+      - id: image
+        run: |
+          nom="ghcr.io/$(echo "$DEPOT" | tr '[:upper:]' '[:lower:]')"
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker buildx create --use
+          docker buildx build --platform linux/amd64,linux/arm64 --sbom=true --metadata-file meta.json --push \
+            --label "org.opencontainers.image.source=https://github.com/$DEPOT" --label "org.opencontainers.image.licenses=AGPL-3.0-only" \
+            -t "$nom:${VERSION#v}" -t "$nom:latest" .
+          echo "nom=$nom" >> "$GITHUB_OUTPUT"
+          echo "empreinte=$(jq -r '."containerimage.digest"' meta.json)" >> "$GITHUB_OUTPUT"
+      # Prouve que l'image vient de ce dépôt : gh attestation verify oci://<image> --repo <dépôt>
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          {
+            subject-name: "${{ steps.image.outputs.nom }}",
+            subject-digest: "${{ steps.image.outputs.empreinte }}",
+            push-to-registry: true,
+          }
+      - run: gh release create "$VERSION" --verify-tag --repo "$DEPOT" --title "Vigie ${VERSION#v}" --notes-file notes.md

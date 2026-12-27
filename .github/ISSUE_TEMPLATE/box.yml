@@ -1,0 +1,41 @@
+name: Demander une box
+description: Ajouter la lecture d'une box que Vigie ne connaît pas encore. / Request support for a router.
+title: "Box : "
+labels: [enhancement, box]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Cette demande est publique.** N'écris ni mot de passe, ni clé Wi-Fi, ni adresse IP publique, ni nom de personne.
+  - type: input
+    id: box
+    attributes: { label: "Quelle box ?", description: Son nom et son opérateur., placeholder: Fiber Box (Salt, Suisse) }
+    validations: { required: true }
+  - type: input
+    id: modele
+    attributes:
+      { label: Modèle et version du logiciel, description: Souvent écrits sous la box ou sur sa page de réglages. }
+  - type: checkboxes
+    id: lire
+    attributes:
+      label: "Qu'aimerais-tu voir dans Vigie ?"
+      options:
+        - label: Ce que chaque objet envoie et reçoit
+        - label: Ce qui est ouvert vers Internet
+        - label: Le Wi-Fi et ses protections
+        - label: Par où chaque appareil est branché
+  - type: textarea
+    id: doc
+    attributes:
+      {
+        label: Documentation,
+        description: Un lien vers l'interface officielle de la box,
+        ou vers un projet qui la lit déjà.,
+      }
+  - type: dropdown
+    id: essai
+    attributes:
+      label: "Pourrais-tu essayer sur ta box ?"
+      description: Sans quelqu'un pour essayer, une box ne peut pas être ajoutée.
+      options: ["Oui", "Non"]
+    validations: { required: true }

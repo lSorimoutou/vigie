@@ -1,0 +1,28 @@
+[Unit]
+Description=Vigie, état des mises à jour de ce Linux
+
+[Service]
+Type=oneshot
+# Il lit l'état du système et n'installe jamais rien : ni droits particuliers, ni réseau, ni disque où écrire.
+ExecStart=/usr/local/bin/vigie-agent systeme
+TimeoutStartSec=5min
+RuntimeDirectory=vigie-systeme
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateNetwork=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+InaccessiblePaths=-/etc/vigie-agent -/etc/shadow -/etc/gshadow -/run/credentials
+UMask=0022
+MemoryMax=512M
+Nice=10

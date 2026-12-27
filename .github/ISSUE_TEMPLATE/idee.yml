@@ -1,0 +1,9 @@
+name: Proposer une idée
+description: Une fonction qui manque. / Suggest a feature.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: besoin
+    attributes:
+      { label: "Qu'aimerais-tu pouvoir faire ?", description: Le besoin d'abord, la solution ensuite si tu en as une. }
+    validations: { required: true }
