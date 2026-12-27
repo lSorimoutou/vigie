@@ -16,7 +16,7 @@ jobs:
       - name: L'étiquette, package.json et CHANGELOG.md disent la même version
         run: |
           test "$VERSION" = "v$(jq -r .version package.json)"
-          awk -v v="## ${VERSION#v} " 'index($0, v) == 1 { ici = 1; next } /^## / { ici = 0 } ici' CHANGELOG.md > notes.md
+          awk -v v="${VERSION#v}" '/^## / { ici = ($2 == v); next } ici' CHANGELOG.md > notes.md
           test -s notes.md
       - name: Essayer avant de publier
         run: docker build -t vigie:essai . && sh scripts/essai-image.sh vigie:essai
