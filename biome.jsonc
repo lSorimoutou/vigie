@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": { "includes": ["**", "!next-env.d.ts", "!package-lock.json", "!**/*.svg"] },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 120 },
+  "javascript": { "formatter": { "quoteStyle": "single" } },
+  "css": { "parser": { "tailwindDirectives": true } },
+  "linter": {
+    "rules": {
+      "a11y": {
+        "noLabelWithoutControl": {
+          "level": "error",
+          "options": { "inputComponents": ["Input", "NativeSelect", "Textarea", "Switch"] }
+        },
+        // role="group" avec un nom convient aux groupes de boutons, sans les styles d'un <fieldset>.
+        "useSemanticElements": "off"
+      },
+      "complexity": { "noImportantStyles": "off" },
+      // [^] : n'importe quel caractère, retours à la ligne compris.
+      "correctness": {
+        "noEmptyCharacterClassInRegex": "off",
+        "noComponentHookFactories": "error",
+        // Plusieurs effets ne repartent que sur certains changements, exprès : recadrer la carte, relire une page.
+        "useExhaustiveDependencies": "off"
+      },
+      "style": { "noNonNullAssertion": "off", "noDescendingSpecificity": "off" },
+      // Les listes rendues par leur rang ne changent jamais d'ordre.
+      "suspicious": { "noAssignInExpressions": "off", "noArrayIndexKey": "off" }
+    }
+  }
+}

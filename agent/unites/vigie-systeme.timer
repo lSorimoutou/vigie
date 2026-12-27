@@ -1,0 +1,10 @@
+[Unit]
+Description=Vigie, état des mises à jour de ce Linux, deux fois par jour
+
+[Timer]
+OnActiveSec=1min
+OnUnitActiveSec=12h
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

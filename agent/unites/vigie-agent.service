@@ -1,0 +1,25 @@
+[Unit]
+Description=Vigie, l'agent de la maison
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/vigie-agent surveiller
+Restart=always
+RestartSec=30
+# 77 : Vigie a révoqué cet agent. Inutile d'insister.
+RestartPreventExitStatus=77
+# systemd prête la clé à ce service seulement, en lecture.
+LoadCredential=agent.json:/etc/vigie-agent/agent.json
+# Le canal local par lequel le honeypot parle à l'agent.
+RuntimeDirectory=vigie-agent
+RuntimeDirectoryMode=0755
+# Un seul droit : les pings, et l’écoute filtrée du réseau (ecoute.go).
+AmbientCapabilities=CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_RAW
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK AF_PACKET
+MemoryMax=128M
+@restrictions@
+
+[Install]
+WantedBy=multi-user.target

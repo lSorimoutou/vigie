@@ -1,0 +1,23 @@
+name: Signaler un défaut
+description: Quelque chose ne marche pas. / Report a bug.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Ce message est public.** Retire les mots de passe, adresses et noms de ta maison. Une faille ? Onglet « Security », pas ici.
+  - type: textarea
+    id: quoi
+    attributes:
+      { label: "Que se passe-t-il ?", description: "Ce que tu as fait, ce que tu attendais, ce qui est arrivé." }
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes: { label: Version de Vigie, description: "Réglages, « Compte »." }
+    validations: { required: true }
+  - type: input
+    id: machine
+    attributes: { label: Machine, placeholder: "Raspberry Pi 5, Debian 13, Docker 29" }
+  - type: textarea
+    id: journaux
+    attributes: { label: Journaux, description: "docker compose logs --tail 50. Relis avant d'envoyer.", render: text }

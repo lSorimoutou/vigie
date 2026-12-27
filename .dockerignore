@@ -1,0 +1,10 @@
+node_modules
+.next
+data
+.env*
+.git
+agent/dist
+.github
+docs
+*.md
+compose.yml

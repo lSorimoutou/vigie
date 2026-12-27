@@ -1,0 +1,11 @@
+[Unit]
+Description=Vigie, demande de mise à jour de l'agent
+
+[Path]
+# L'agent, sans droits, lève seulement ce drapeau. Il ne dit ni quoi installer, ni d'où.
+PathExists=/run/vigie-agent/maj
+# Une mise à jour coupée en route, par exemple par une panne de courant : elle est finie ou annulée au démarrage.
+PathExists=/usr/local/bin/.vigie-agent.avant
+
+[Install]
+WantedBy=multi-user.target
