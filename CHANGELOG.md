@@ -1,5 +1,11 @@
 # Versions de Vigie
 
+## 0.14.0
+
+- **Comprendre les mots** : dans l'audit, les alertes, leurs règles et l'analyse d'un appareil, les termes techniques sont expliqués simplement, avec des liens vers des pages en français.
+- **Les ports ouverts par la box** : Vigie montre le nom de la règle. Elle reconnaît les plus courants, comme le décodeur TV d'Orange, et rappelle que ce nom n'est pas une preuve.
+- **L'UPnP** : l'audit ne conseille plus de le couper avec la TV d'Orange, car le décodeur s'en sert.
+
 ## 0.13.1
 
 Première version sur GitHub.

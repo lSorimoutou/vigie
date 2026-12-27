@@ -16,10 +16,10 @@ import {
   modifierAppareil,
   noterLatence,
 } from '../src/lib/base.ts';
-import type { Branche, Secu } from '../src/lib/box.ts';
+import { type Branche, noterSecu, type Secu } from '../src/lib/box.ts';
 import { comptable, mesurable } from '../src/lib/regles.ts';
 import { demander, type Genre, prendre } from '../src/lib/taches.ts';
-import { noterVolume, reglerLivebox } from '../src/lib/volume.ts';
+import { lireLivebox, noterVolume, reglerLivebox } from '../src/lib/volume.ts';
 
 const reseau: Record<string, { nom?: string; ports?: number[] }> = {
   '10.99.0.1': { ports: [80] },
@@ -94,9 +94,19 @@ if (!db.prepare('SELECT 1 FROM volume').get()) {
     wifi: [{ mode: 'WPA2-Personal', wps: true }],
     ports: [{ ip: '10.99.0.21', dehors: '8554', dedans: '554', proto: 'TCP', objet: true, nom: 'camera' }],
   };
-  db.prepare("UPDATE lieu SET livebox = json_set(livebox, '$.secu', json(?), '$.empreinte', 'demo')").run(
-    JSON.stringify(secu),
-  );
+  db.prepare("UPDATE lieu SET livebox = json_set(livebox, '$.empreinte', 'demo')").run();
+  // Deux lectures : la première sert de repère, puis le décodeur de la télé ouvre un port. Une alerte, avec un nom de règle connu.
+  const lb = lireLivebox(db, l().id)!;
+  noterSecu(db, l().id, lb, { ...secu, t: secu.t - 36e5 });
+  secu.ports!.push({
+    ip: '10.99.0.12',
+    dehors: '20443',
+    dedans: '8443',
+    proto: 'TCP',
+    objet: true,
+    nom: 'STB Remote PVR rule',
+  });
+  noterSecu(db, l().id, lb, secu);
   const radio = { camera: '2,4 GHz', lampe: '2,4 GHz', clim: '2,4 GHz', tele: '', serveur: '' } as Record<
     string,
     string

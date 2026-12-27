@@ -3,9 +3,11 @@ import { CircleCheck, Eye, ListFilter, type LucideIcon, Search, SearchCheck, Shi
 // Les alertes : #/alertes, la file à traiter et tout l'historique, ou #/alertes/<id> pour en suivre une.
 import { useEffect, useState } from 'react';
 import { CONCLUSIONS, defDe, estOuverte, NIVEAUX, preciser, STATUTS, type Statut } from '@/lib/alertes';
+import { notionsDuFait } from '@/lib/notions';
 import { type Evenement, estPersonnel, nommer } from '@/lib/regles';
 import type { UneAlerte } from '@/lib/suivi';
 import { Honeypot } from './agents';
+import { Comprendre } from './comprendre';
 import { AUCUN, exporterCsv, type Filtres, heure, ICONES, nomJour, Pastille, useJournal, VersRegle } from './journal';
 import { type PageProps, useLire } from './pages';
 import { ChoixNiveau, Niveau, nomFiltre } from './regles';
@@ -402,6 +404,7 @@ function UneSeule(p: PageProps) {
               </section>
             </>
           )}
+          {e.fait && <Comprendre notions={notionsDuFait(e.fait)} />}
           {(r || def) && (
             <section className="grid gap-2.5">
               <h2>Pourquoi cette alerte</h2>

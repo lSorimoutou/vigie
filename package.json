@@ -1,6 +1,6 @@
 {
   "name": "vigie",
-  "version": "0.13.1",
+  "version": "0.14.0",
   "private": true,
   "scripts": {
     "dev": "NEXT_TELEMETRY_DISABLED=1 next dev -H localhost -p 48240",

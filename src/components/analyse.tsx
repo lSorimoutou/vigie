@@ -10,7 +10,9 @@ import {
 } from 'lucide-react';
 import { useEffect } from 'react';
 import type { LectureAnalyse, Service } from '@/lib/analyse';
+import { notionsDesPorts } from '@/lib/notions';
 import { estPersonnel } from '@/lib/regles';
+import { Comprendre } from './comprendre';
 import { type PageProps, Retour, useLire } from './pages';
 import { Button } from './ui/button';
 
@@ -279,6 +281,7 @@ export function PageAnalyse({ etat, id, muette, agir, montrer, relire }: PagePro
           annonce : c’est un bon indice, pas une certitude.
         </p>
       )}
+      {r && r.services.length > 0 && <Comprendre notions={notionsDesPorts()} />}
       <p className="avis">
         <ShieldCheck size={18} className="shrink-0" aria-hidden />
         <span>

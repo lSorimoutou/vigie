@@ -1,6 +1,7 @@
 // Les protections que la box montre une fois reliée : ce qui est ouvert vers Internet, le pare-feu, le Wi-Fi, son logiciel. Aucun accès au réseau ici.
 import type { DatabaseSync } from 'node:sqlite';
 import { appareils, noter, transaction } from './base.ts';
+import { regleConnue } from './notions.ts';
 import { estPersonnel } from './regles.ts';
 import { boxDe, type Livebox, lireLivebox, modifierLivebox } from './volume.ts';
 
@@ -73,6 +74,7 @@ export function noterSecu(db: DatabaseSync, lieu: string, lb: Livebox, s: Secu) 
             phrase(o),
             cause(o),
             o.nom && `nom de la règle : ${o.nom}`,
+            regleConnue(o.nom),
             'si personne ne l’a voulu, ferme-le dans les réglages de la box',
           ]
             .filter(Boolean)
@@ -150,7 +152,7 @@ export function protections(db: DatabaseSync, lieu: string, t = Date.now()) {
         appareil: a && !perso ? a.id : null,
         qui: perso ? 'Un appareil personnel' : a ? '' : 'Une adresse inconnue de Vigie',
         quoi: phrase(o),
-        cause: cause(o),
+        cause: [cause(o), o.nom && `règle «\u00a0${o.nom}\u00a0»`, regleConnue(o.nom)].filter(Boolean).join(', '),
         objet: o.objet,
       };
     }),

@@ -102,7 +102,7 @@ export const FAITS = {
     faire: [
       'Demande si quelqu’un a réglé un jeu, une caméra ou un accès à distance.',
       'Si personne ne sait, ferme cette ouverture dans les réglages de la box.',
-      'Coupe aussi l’UPnP : les objets ne pourront plus ouvrir la box tout seuls.',
+      'Sans la TV d’Orange, coupe aussi l’UPnP : les objets ne pourront plus ouvrir la box tout seuls. Avec elle, laisse-le : le décodeur s’en sert.',
     ],
   },
   parefeu: {

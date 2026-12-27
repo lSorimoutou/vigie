@@ -35,17 +35,17 @@ const cyberObjets = (n: number, titre: string) => ({
   url: `${CYBER}securite-objets-connectes-iot`,
 });
 const cis = (n: string, titre: string) => ({
-  nom: `CIS Controls 8.1, mesure ${n}`,
+  nom: `CIS Controls 8.1, mesure ${n} (en anglais)`,
   titre,
   url: 'https://www.cisecurity.org/controls/cis-controls-navigator',
 });
 const cisa = (n: number, titre: string) => ({
-  nom: `CISA, Wi-Fi de la maison, point ${n}`,
+  nom: `CISA, Wi-Fi de la maison, point ${n} (en anglais)`,
   titre,
   url: 'https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5',
 });
 const etsi = (n: string, titre: string) => ({
-  nom: `ETSI EN 303 645, exigence ${n}`,
+  nom: `ETSI EN 303 645, exigence ${n} (en anglais)`,
   titre,
   url: 'https://www.etsi.org/deliver/etsi_en/303600_303699/303645/02.01.01_60/en_303645v020101p.pdf',
 });
@@ -165,7 +165,7 @@ const UPNP: Modele = {
   souci: 'La box peut ouvrir des ports à la demande des objets (UPnP)',
   pourquoi: 'Avec UPnP, un objet piraté peut demander à la box d’ouvrir la maison à Internet, sans prévenir personne.',
   faire:
-    'Dans les réglages avancés de la box, coupe UPnP. Une console de jeux ou un logiciel de partage peut en avoir besoin : si quelque chose ne marche plus, réactive-le.',
+    'Avec la TV d’Orange, laisse-le actif : le décodeur s’en sert, et le couper peut dégrader l’image. Regarde plutôt de temps en temps la liste des ports ouverts. Sinon, coupe-le dans les réglages avancés de la box. Une console de jeux ou un logiciel de partage peut en avoir besoin : si quelque chose ne marche plus, réactive-le.',
   sources: [cisa(8, 'Désactiver UPnP')],
 };
 const INVENTAIRE: Modele = {
@@ -234,7 +234,8 @@ const PAREFEU: Modele = {
   enonce: 'Le pare-feu de la box filtre ce qui vient d’Internet',
   souci: 'Le pare-feu de la box est réglé au plus faible',
   pourquoi: 'C’est la première barrière entre Internet et la maison.',
-  faire: 'Dans les réglages de la box, « Pare-feu », choisis au moins « Moyen ».',
+  faire:
+    'Dans les réglages de la box, « Pare-feu », choisis « Moyen ». « Élevé » protège plus, mais peut gêner la télé.',
   sources: [hygiene(22, 'Mettre en place une passerelle d’accès sécurisé à Internet')],
 };
 

@@ -1,6 +1,6 @@
 # Vigie : une image, deux conteneurs. L'installation est dans README.md.
 x-vigie: &vigie
-  image: ghcr.io/lsorimoutou/vigie:0.13.1
+  image: ghcr.io/lsorimoutou/vigie:0.14.0
   build: .
   restart: unless-stopped
   init: true

@@ -1,6 +1,6 @@
 # Guide de Vigie
 
-Pour la version 0.13.1. L'installation est dans le [README](../README.md).
+Pour la version 0.14.0. L'installation est dans le [README](../README.md).
 
 ## Commencer
 
@@ -227,6 +227,7 @@ La page « Audit » compare la maison à des recommandations publiques : ANSSI, 
 - « Lancer l'audit » fait un scan complet, puis pose deux questions : à la box, si elle répond à UPnP ; à chaque caméra, si elle décrit sa vidéo sans mot de passe. Le scan du jour le fait aussi.
 - En haut, le nombre de constats validés, puis une barre avec le bilan. Touche un morceau pour aller à sa liste.
 - **À corriger** : il y a un geste à faire, le plus utile en premier. **Validé**, avec une coche verte : c'est fait. Tous les appareils concernés ont répondu et rien de mauvais, ou tu as répondu « Oui ». **En partie** : rien de mauvais, mais certains n'ont pas répondu, donc pas de coche verte. **Pas encore vérifié** : Vigie ne sait pas.
+- **Comprendre les mots** : sous chaque constat, une explication sans jargon (port, UPnP, pare-feu, WPS…) et des liens vers des pages en français. On retrouve ce bloc dans une alerte, dans une règle et dans l'analyse d'un appareil.
 - Une mesure vaut 7 jours. Ensuite, le constat redevient « pas encore vérifié ».
 - **À toi de répondre** : mot de passe de la box, WPS, WPA2 ou WPA3, administration à distance… La sonde ne peut pas les voir sans essayer un mot de passe, et elle ne le fait jamais. Ta réponse vaut six mois. La Livebox reliée répond elle-même à une partie.
 

@@ -4,7 +4,9 @@ import { ChevronRight, Mail, Plus, RotateCcw, Trash2, X } from 'lucide-react';
 import { useEffect } from 'react';
 import { DEPART, defDe, FAITS, type Fait, NIVEAUX, preciser, type Regle, tropLarge } from '@/lib/alertes';
 import type { EtatComplet } from '@/lib/etat';
+import { notionsDuFait } from '@/lib/notions';
 import { nommer } from '@/lib/regles';
+import { Comprendre } from './comprendre';
 import { Etiq, Reglage, Saisie } from './fiche';
 import { type PageProps, useLire } from './pages';
 import { Button } from './ui/button';
@@ -340,6 +342,7 @@ export function UneRegle({ r, etat, agir, aller, nom }: PageProps & { r: Regle }
             </NativeSelect>
             <span className="petit">{def.quand}</span>
           </Etiq>
+          <Comprendre notions={notionsDuFait(r.fait)} />
           <Etiq nom="Chez qui">
             <NativeSelect className="w-full" value={r.qui} onChange={(e) => changer({ qui: e.target.value })}>
               <NativeSelectOption value="">Tous les appareils</NativeSelectOption>

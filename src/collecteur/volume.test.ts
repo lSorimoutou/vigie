@@ -718,7 +718,7 @@ test('protections : lues, jugées dans l’audit, et la clé du Wi-Fi n’est ga
         Id: 'r1',
         Origin: 'upnp',
         Enable: true,
-        Description: 'cam {x}',
+        Description: 'STB Remote PVR rule',
         Protocol: '6',
         ExternalPort: '8080',
         InternalPort: '80',
@@ -758,6 +758,10 @@ test('protections : lues, jugées dans l’audit, et la clé du Wi-Fi n’est ga
       `{${box}} a un nouveau logiciel`,
     ].sort(),
   );
+  // Le nom d'une règle est expliqué, sans être pris pour une preuve.
+  const { brut } = evenements(db).find((e) => e.titre.endsWith(`{${cam}}`) && e.type === 'Sécurité')!;
+  assert.match(brut, /nom de la règle : STB Remote PVR rule\nd’habitude.*Orange.*vérifie que c’est bien lui/);
+  assert.match(p.ouvertures[1].cause, /règle «\u00a0STB Remote PVR rule\u00a0»/);
   await tourVolumes(db, T0 + 2 * H, b.url);
   assert.equal(titres().length, 4); // une seule fois
   const tout = JSON.stringify([

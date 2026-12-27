@@ -12,6 +12,8 @@ import {
 // L'audit : d'abord le bilan d'un coup d'œil, puis les gestes, le plus utile en premier.
 import { useEffect } from 'react';
 import type { Constat, LectureAudit } from '@/lib/audit';
+import { notionsDuConstat } from '@/lib/notions';
+import { Comprendre } from './comprendre';
 import { type PageProps, useLire } from './pages';
 import { Button } from './ui/button';
 
@@ -83,6 +85,7 @@ function Ligne({ c, page, repondre, ouverte }: { c: Constat; page: PageProps; re
           <p>
             <b className="font-semibold">{rouge ? 'À faire.' : 'Le bon geste.'}</b> {c.faire}
           </p>
+          <Comprendre notions={notionsDuConstat(c.id)} />
           {c.reponse && (
             <p className="doux petit flex flex-wrap items-center gap-x-3">
               Répondu le {jour.format(c.reponse.t)}.

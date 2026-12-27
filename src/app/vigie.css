@@ -607,6 +607,30 @@ summary > .corps small {
 .vg .au-source:hover {
   text-decoration-color: currentColor;
 }
+.vg .comprendre {
+  border: 1px solid var(--trait);
+  border-radius: 12px;
+}
+.comprendre > summary {
+  min-height: 44px;
+  padding: 10px 14px;
+}
+.comprendre dl {
+  display: grid;
+  gap: 16px;
+  max-width: 68ch;
+  padding: 6px 14px 16px;
+}
+.comprendre dt {
+  font-weight: 600;
+}
+.comprendre dd ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin-top: 2px;
+  font-size: 14px;
+}
 .au-preuves {
   border-radius: 12px;
   background: var(--creux);
